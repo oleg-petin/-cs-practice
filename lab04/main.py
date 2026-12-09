@@ -16,3 +16,4 @@ if r:
     print(f"{av[city]:.1f}")
 else:
     print("0.0")
+
