@@ -57,37 +57,29 @@ def cast_value(value):
             return float(left + "." + right)
 
     return text
-
-
 def parse_settings(lines):
     settings = {}
-    list_name = None
-
+    current_list = None 
     for line in lines:
         line = line.split("#")[0].strip()
-
         if line == "":
             continue
-
         if line.startswith("- "):
-            if list_name is not None:
-                settings[list_name].append(cast_value(line[2:]))
-
-        elif ":" in line:
-            name, _, rest = line.partition(":")
+            if current_list is not None:
+                item = line[2:].strip()
+                settings[current_list].append(cast_value(item))
+            continue
+        if ":" in line:
+            name, _, text_after_colon = line.partition(":")
             name = name.strip()
-            rest = rest.strip()
+            text_after_colon = text_after_colon.strip()
 
-            if rest == "":
+            if text_after_colon =="":
                 settings[name] = []
-                list_name = name
+                current_list = name
             else:
-                settings[name] = cast_value(rest)
-                list_name = None
-
-    return settings
-
-
+                settings[name] = cast_value(text_after_colon)
+                current_list = None
 def merge_by_key(rows, extra, key):
     merged_rows = []
 
