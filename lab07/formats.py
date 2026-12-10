@@ -80,6 +80,8 @@ def parse_settings(lines):
             else:
                 settings[name] = cast_value(text_after_colon)
                 current_list = None
+    return settings
+
 def merge_by_key(rows, extra, key):
     merged_rows = []
 
